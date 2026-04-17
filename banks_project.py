@@ -37,7 +37,6 @@ def extract(data_url,table_attr):
                     df = pd.concat([df,pd.DataFrame(data_dict, index = [0])], ignore_index = True)
                     count += 1
         else: break
-
     return df
 
 def transform(df, exchange_rate_name):
@@ -46,7 +45,6 @@ def transform(df, exchange_rate_name):
 
     for currency, rate in rate_dict.items():
         df[f'MC_{currency}_Billion'] = np.round(df['MC_USD_Billion'] * rate, 2)
-
     return df
 
 def load_to_csv(df, csv_path):
